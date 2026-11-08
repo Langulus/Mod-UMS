@@ -18,7 +18,7 @@ SCENARIO("Main testing scenario for UMS", "[UMS]") {
          auto root = Thing::Root<false>("UMS");
 
          WHEN("Components created via abstractions (not mandatory)") {
-            auto part = root.CreateUnit<Things::User>();
+            auto part = root.CreatePart<Things::User>();
 
             // Update once                                              
             root.Update({});
