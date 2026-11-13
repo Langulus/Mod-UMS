@@ -7,13 +7,17 @@
 ///                                                                           
 #include <Langulus/CppAPI/User.hpp>                          
 #include <Langulus/Testing.hpp>                          
+#include <Langulus/Allocator.hpp>
+
+using namespace Langulus;
+using Things::Thing;
 
 
-SCENARIO("Main testing scenario for UMS", "[UMS]") {
-   static Allocator::State memoryState;
+SCENARIO("Main testing scenario for UMS") {
+   static MemoryState memoryState;
    
-   for (int repeat = 0; repeat != 10; ++repeat) {
-      GIVEN(std::string("Init and shutdown cycle #") + std::to_string(repeat)) {
+   GIVEN("Init and shutdown cycles") {
+      for (int repeat = 0; repeat != 10; ++repeat) {
          // Create root entity                                          
          auto root = Thing::Root<false>("UMS");
 
@@ -45,8 +49,8 @@ SCENARIO("Main testing scenario for UMS", "[UMS]") {
             REQUIRE(root.GetParts().GetCount() == 1);
          }
 
-         // Check for memory leaks after each cycle                     
          REQUIRE(memoryState.Assert());
+         REQUIRE_FALSE(Allocator::CollectGarbage());
       }
    }
 }
