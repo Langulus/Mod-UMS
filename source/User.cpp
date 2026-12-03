@@ -20,6 +20,12 @@ User::User(UMS const* producer, Neat const& descriptor)
    VERBOSE("Initialized");
 }
 
+/// First stage destruction
+void User::Teardown() {
+   ProducedFrom<UMS>::Teardown();
+   Things::Part::Teardown();
+}
+
 /// Update routine                                                            
 ///   @param deltaTime time between updates                                   
 ///   @return false                                                           

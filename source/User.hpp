@@ -20,6 +20,7 @@ struct User final : Things::User, ProducedFrom<UMS> {
 public:
    User(UMS const*, Neat const&);
 
+   void Teardown() override;
    bool Update(Time);
    void Refresh();
 };

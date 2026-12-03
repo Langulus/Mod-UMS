@@ -49,8 +49,8 @@ SCENARIO("Main testing scenario for UMS") {
             REQUIRE(root.GetParts().GetCount() == 1);
          }
 
-         REQUIRE(memoryState.Assert());
-         REQUIRE_FALSE(Allocator::CollectGarbage());
       }
+      REQUIRE(memoryState.Assert());
+      REQUIRE_FALSE(Allocator::CollectGarbage());
    }
 }
