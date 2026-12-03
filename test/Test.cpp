@@ -36,6 +36,10 @@ SCENARIO("Main testing scenario for UMS") {
          }
 
          WHEN("Components created via tokens (mandatory)") {
+         #if LANGULUS(SAFE)
+            REQUIRE_THROWS(root.CreatePartToken("Missing::User"));
+         #endif
+            REQUIRE(Recipe::Of("Things::User").GetTarget() == MetaDataOf<Things::User>());
             auto part = root.CreatePartToken("Things::User");
 
             // Update once                                              
