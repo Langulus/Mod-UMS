@@ -22,5 +22,5 @@ public:
 
    void Teardown() override;
    bool Update(Time);
-   void Refresh();
+   void Refresh() override;
 };
